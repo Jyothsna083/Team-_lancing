@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teamlancing - Hire Expert Teams, Not Just Individuals</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- CSS Variables & Reset --- */
+        :root {
+            --primary: #4F46E5; /* Indigo */
+            --primary-dark: #4338CA;
+            --secondary: #10B981; /* Emerald */
+            --bg-light: #F9FAFB;
+            --bg-dark: #111827;
+            --text-main: #1F2937;
+            --text-muted: #6B7280;
+            --white: #FFFFFF;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-main);
+            background-color: var(--white);
+        }
+
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; }
+        ul { list-style: none; }
+
+        /* --- Layout Utilities --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-flex; /* Changed to flex for icon alignment */
+            align-items: center;
+            gap: 10px; /* Space between icon and text */
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.4);
+        }
+
+        .btn-primary:hover { background-color: var(--primary-dark); transform: translateY(-2px); }
+        
+        .btn-secondary {
+            background-color: var(--white);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        .btn-secondary:hover { background-color: var(--bg-light); }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--text-main);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        /* --- Header / Navigation --- */
+        header {
+            background-color: var(--white);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span { color: var(--text-main); }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #F3F4F6 0%, #FFFFFF 100%);
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            color: var(--bg-dark);
+        }
+
+        .hero-content h1 span { color: var(--primary); }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+        }
+
+        .hero-buttons { display: flex; gap: 15px; flex-wrap: wrap; }
+
+        /* --- Hero Image / Illustration Styles --- */
+        .hero-image {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 400px;
+        }
+
+        .illustration-box {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.1) 0%, rgba(16, 185, 129, 0.1) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(79, 70, 229, 0.15);
+        }
+
+        .illustration-box i.fa-users-gear {
+            font-size: 8rem;
+            color: var(--primary);
+            opacity: 0.9;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: var(--white);
+            padding: 12px 18px;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: float 4s ease-in-out infinite;
+            z-index: 10;
+        }
+
+        .floating-card i {
+            font-size: 1.5rem;
+        }
+
+        .floating-card strong {
+            display: block;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+
+        .floating-card small {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .card-1 {
+            top: 20px;
+            right: -10px;
+            animation-delay: 0s;
+        }
+
+        .card-2 {
+            bottom: 20px;
+            left: -20px;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* --- Features Section --- */
+        .features {
+            padding: 100px 0;
+            background-color: var(--white);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .feature-card {
+            padding: 40px 30px;
+            border-radius: var(--radius);
+            background: var(--bg-light);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+            background: var(--white);
+            border-color: #E5E7EB;
+        }
+
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            background: rgba(79, 70, 229, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .feature-card h3 { margin-bottom: 15px; font-size: 1.25rem; }
+        .feature-card p { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* --- USP Section (Skill Testing) --- */
+        .usp-section {
+            padding: 100px 0;
+            background-color: var(--bg-dark);
+            color: var(--white);
+        }
+
+        .usp-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .usp-content h2 { font-size: 2.5rem; margin-bottom: 20px; }
+        .usp-content p { color: #9CA3AF; margin-bottom: 30px; font-size: 1.1rem; }
+        
+        .usp-checklist { margin-top: 20px; }
+        .usp-checklist li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .check-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            color: #fff;
+        }
+
+        .usp-visual {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .mock-window {
+            background: #1F2937;
+            border-radius: 8px;
+            overflow: hidden;
+            text-align: left;
+        }
+        .mock-bar {
+            background: #374151;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+        }
+        .mock-dot { width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+        .mock-content { padding: 20px; color: #9CA3AF; font-family: monospace; font-size: 0.9rem;}
+        .mock-code { color: var(--secondary); }
+        .mock-comment { color: #6B7280; }
+
+        /* --- How It Works --- */
+        .process {
+            padding: 100px 0;
+        }
+
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+        }
+        
+        .steps::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 50px;
+            right: 50px;
+            height: 2px;
+            background: #E5E7EB;
+            z-index: 0;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            width: 30%;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--white);
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 0 auto 20px;
+        }
+
+        .step h3 { margin-bottom: 10px; }
+        .step p { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--bg-light);
+            padding: 60px 0 30px;
+            border-top: 1px solid #E5E7EB;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand p { color: var(--text-muted); margin-top: 15px; }
+        
+        .footer-col h4 { margin-bottom: 20px; color: var(--text-main); }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col ul li a { color: var(--text-muted); transition: color 0.3s; }
+        .footer-col ul li a:hover { color: var(--primary); }
+
+        .footer-bottom {
+            border-top: 1px solid #E5E7EB;
+            padding-top: 30px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* --- Mobile Responsive --- */
+        @media (max-width: 968px) {
+            .hero-grid, .usp-grid { grid-template-columns: 1fr; text-align: center; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-buttons { justify-content: center; }
+            .hero-image { margin-top: 40px; transform: scale(0.9); }
+            .features-grid { grid-template-columns: 1fr; }
+            .steps { flex-direction: column; align-items: center; gap: 40px; }
+            .steps::before { display: none; }
+            .step { width: 100%; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .nav-links { display: none; } /* Simple hide for demo */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="#4F46E5"/>
+                        <path d="M2 17L12 22L22 17" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 12L12 17L22 12" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Team<span>lancing</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#">Find Teams</a></li>
+                    <li><a href="#process">How It Works</a></li>
+                    <li><a href="#">Enterprise</a></li>
+                    <li><a href="#" class="btn btn-secondary" style="padding: 8px 20px;">Log In</a></li>
+                    <li><a href="#" class="btn btn-primary" style="padding: 8px 20px;">Get Started</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <h1>Hire Expert Teams, <span>Not Just Individuals.</span></h1>
+                    <p>Teamlancing bridges the gap between freelancing and agencies. Hire pre-formed teams of developers, designers, and managers to deliver end-to-end solutions.</p>
+                    <div class="hero-buttons">
+                        <!-- Button 1: Client -->
+                        <a href="client-login.html" class="btn btn-primary">
+                            <i class="fas fa-briefcase"></i>
+                            Register as a Client
+                        </a>
+                        
+                        <!-- Button 2: Freelancer -->
+                        <a href="freelancersignup2.html" class="btn btn-secondary">
+                            <i class="fas fa-user"></i>
+                            Register as a Freelancer
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- New Hero Image Structure -->
+                <div class="hero-image">
+                    <div class="illustration-box">
+                        <i class="fas fa-users-gear"></i>
+                        <!-- Floating elements to represent the platform -->
+                        <div class="floating-card card-1">
+                            <i class="fas fa-code" style="color: #4f46e5;"></i>
+                            <div>
+                                <strong>Skill Test</strong><br>
+                                <small>Status: Passed</small>
+                            </div>
+                        </div>
+                        <div class="floating-card card-2">
+                            <i class="fas fa-star" style="color: #f59e0b;"></i>
+                            <div>
+                                <strong>Task Complete</strong><br>
+                                <small>5.0 Rating</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Features -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose Teamlancing?</h2>
+                <p>A collaborative ecosystem designed for efficiency, reliability, and scale.</p>
+            </div>
+            <div class="features-grid">
+                <!-- Feature 1 -->
+                <div class="feature-card">
+                    <div class="icon-box">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    </div>
+                    <h3>Pre-Formed Teams</h3>
+                    <p>Hire complete squads consisting of developers, designers, testers, and project managers ready to collaborate from day one.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="feature-card">
+                    <div class="icon-box">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                    </div>
+                    <h3>Dual-Rating System</h3>
+                    <p>Unique accountability. Rate both the individual performance and the team's collective delivery for total transparency.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="feature-card">
+                    <div class="icon-box">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                    </div>
+                    <h3>Milestone Payments</h3>
+                    <p>Secure payments tied to specific deliverables. Fund your project and release money only when milestones are met.</p>
+                </div>
+                <!-- Feature 4 -->
+                <div class="feature-card">
+                    <div class="icon-box">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                    </div>
+                    <h3>Real-Time Collaboration</h3>
+                    <p>Built-in tools for chat, file sharing, and progress tracking. Keep your team aligned without leaving the platform.</p>
+                </div>
+                <!-- Feature 5 -->
+                <div class="feature-card">
+                    <div class="icon-box">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                    </div>
+                    <h3>End-to-End Solutions</h3>
+                    <p>From ideation to deployment. Don't just hire a coder; hire a solution that takes your project from zero to launch.</p>
+                </div>
+                <!-- Feature 6 -->
+                <div class="feature-card">
+                    <div class="icon-box">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <h3>Secure & Reliable</h3>
+                    <p>Your intellectual property is safe. We provide secure NDAs and conflict resolution support for every project.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skill Testing Window (USP) -->
+    <section class="usp-section">
+        <div class="container">
+            <div class="usp-grid">
+                <div class="usp-content">
+                    <h2>The "Skill Testing Window"</h2>
+                    <p>Traditional hiring is a gamble. We eliminated the risk. Before you commit to a large contract, you can assign a small, paid test task to verify competence and cultural fit.</p>
+                    
+                    <ul class="usp-checklist">
+                        <li><span class="check-icon">&#10003;</span> Verify technical skills in real-time</li>
+                        <li><span class="check-icon">&#10003;</span> Assess team communication dynamics</li>
+                        <li><span class="check-icon">&#10003;</span> Ensure quality before full commitment</li>
+                        <li><span class="check-icon">&#10003;</span> Build trust from the first interaction</li>
+                    </ul>
+                </div>
+                <div class="usp-visual">
+                    <div class="mock-window">
+                        <div class="mock-bar">
+                            <div class="mock-dot" style="background:#FF5F56;"></div>
+                            <div class="mock-dot" style="background:#FFBD2E;"></div>
+                            <div class="mock-dot" style="background:#27C93F;"></div>
+                        </div>
+                        <div class="mock-content">
+                            <p>> <span class="mock-comment">// Skill Test Window Active</span></p>
+                            <p>> Task: Create Landing Page Hero</p>
+                            <p>> Status: <span class="mock-code">Completed</span></p>
+                            <p>> Rating: <span class="mock-code">5.0 / 5.0</span></p>
+                            <br>
+                            <p>> <span style="color:#4F46E5;">Client Review:</span></p>
+                            <p>> "Fast execution, clean code."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="process">
+        <div class="container">
+            <div class="section-title">
+                <h2>Streamlined Process</h2>
+                <p>From concept to completion in three simple steps.</p>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Browse & Select</h3>
+                    <p>Explore team profiles and portfolios. Filter by tech stack, industry experience, and budget to find your perfect match.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Test & Collaborate</h3>
+                    <p>Use the Skill Testing Window to validate skills. Once satisfied, onboard the team and start collaborating in real-time.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Deliver & Scale</h3>
+                    <p>Review milestones, release payments, and launch your project. Scale your team up or down as needed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">Team<span>lancing</span></a>
+                    <p>Transforming freelancing into a collaborative ecosystem. Efficient, reliable, and scalable solutions for the modern business.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="#">Find Teams</a></li>
+                        <li><a href="#">Find Projects</a></li>
+                        <li><a href="#">Enterprise</a></li>
+                        <li><a href="#">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Trust & Safety</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Teamlancing. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
